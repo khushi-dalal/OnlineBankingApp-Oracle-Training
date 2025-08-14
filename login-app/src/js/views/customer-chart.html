@@ -1,0 +1,71 @@
+<oj-bind-if test="[[isLoading]]">
+  <div class="oj-flex oj-sm-margin-4x">
+    <oj-progress-circle size="md" label="Loading..." value="-1"></oj-progress-circle>
+    <span class="oj-sm-margin-2x">Loading payees...</span>
+  </div>
+</oj-bind-if>
+
+<oj-bind-if test="[[!isLoading()]]">
+  <div class="oj-flex oj-sm-flex-wrap-wrap oj-sm-justify-content-space-around">
+
+    <!-- Pie Chart: Payees per Bank -->
+    <div class="oj-sm-12 oj-md-5 oj-flex-item">
+      <oj-chart
+        type="pie"
+        series="[[chartSeries]]"
+        groups="[[chartGroups]]"
+        animation-on-display="auto"
+        animation-on-data-change="auto"
+        style="max-width: 400px; height: 350px;">
+      </oj-chart>
+    </div>
+
+    <!-- Table: Payee Details -->
+    <div class="oj-sm-12 oj-md-6 oj-flex-item">
+      <oj-table
+        data="[[tableDataProvider]]"
+        display="grid"
+        selection-mode.row="single"
+        columns='[
+          {"headerText": "Name", "field": "name"},
+          {"headerText": "Bank", "field": "bank"},
+          {"headerText": "IFSC", "field": "ifsc"},
+          {"headerText": "Account No", "field": "accno"}
+        ]'
+        style="max-width: 100%;">
+      </oj-table>
+    </div>
+
+    <!-- List View: Compact Payee Cards with Dummy Data -->
+    <div class="oj-sm-12 oj-md-6 oj-flex-item">
+      <oj-list-view
+        data="[[listDataProvider]]"
+        selection-mode="none">
+        <template slot="itemTemplate">
+          <oj-list-item-layout>
+            <oj-avatar slot="leading" size="lg"
+              initials="D">
+            </oj-avatar>
+            <span slot="title">Dummy Name</span>
+            <span slot="secondary">Bank: Dummy Bank</span>
+            <span slot="tertiary">Acc: 0000000000</span>
+          </oj-list-item-layout>
+        </template>
+      </oj-list-view>
+    </div>
+
+    <!-- Horizontal Bar Chart: Banks -->
+    <div class="oj-sm-12 oj-md-5 oj-flex-item">
+      <oj-chart
+        type="bar"
+        orientation="horizontal"
+        series="[[chartSeries]]"
+        groups="[[chartGroups]]"
+        animation-on-display="auto"
+        animation-on-data-change="auto"
+        style="max-width: 400px; height: 350px;">
+      </oj-chart>
+    </div>
+
+  </div>
+</oj-bind-if>

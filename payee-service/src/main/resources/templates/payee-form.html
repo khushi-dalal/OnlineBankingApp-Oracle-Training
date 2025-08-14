@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Payee</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+<h2>Add New Payee</h2>
+
+<form th:action="@{/save-payee}" th:object="${payee}" method="post">
+
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" required/><br/><br/>
+
+    <label>Bank:</label>
+    <input type="text" th:field="*{bank}" required/><br/><br/>
+
+    <label>IFSC:</label>
+    <input type="text" th:field="*{ifsc}" required/><br/><br/>
+
+    <label>Account Number:</label>
+    <input type="text" th:field="*{accno}" required/><br/><br/>
+
+    <label>Customer ID:</label>
+    <input type="number" th:field="*{custid}" required/><br/><br/>
+
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>

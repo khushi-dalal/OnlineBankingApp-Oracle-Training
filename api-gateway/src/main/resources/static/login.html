@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Oracle Bank - Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 40px;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #c0392b;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background: #c0392b;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #a93226;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .customer-details {
+      margin-top: 30px;
+      background: #ecf0f1;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .customer-details h3 {
+      margin-top: 0;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Customer Login</h2>
+
+    <label for="custid">Customer ID</label>
+    <input type="text" id="custid" placeholder="Enter your Customer ID" />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter Password" />
+
+    <button onclick="login()">Login</button>
+
+    <div class="error" id="errorMsg"></div>
+
+    <div class="customer-details" id="customerDetails" style="display: none;">
+      <h3>Customer Details</h3>
+      <p><strong>Name:</strong> <span id="custName"></span></p>
+      <p><strong>Email:</strong> <span id="custEmail"></span></p>
+      <p><strong>Address:</strong> <span id="custAddress"></span></p>
+      <p><strong>DOB:</strong> <span id="custDob"></span></p>
+      <p><strong>PAN:</strong> <span id="custPan"></span></p>
+      <p><strong>Status:</strong> <span id="custStatus"></span></p>
+    </div>
+  </div>
+
+  <script>
+    const BASE_URL = "http://localhost:8069";
+
+    async function login() {
+      const custid = parseInt(document.getElementById("custid").value.trim());
+      const password = document.getElementById("password").value.trim();
+      const errorDiv = document.getElementById("errorMsg");
+
+      if (!custid || !password) {
+        errorDiv.innerText = "Please enter both Customer ID and Password.";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${BASE_URL}/login`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ custid, loginPassword: password }) // ✅ Match backend format
+        });
+
+        if (!res.ok) {
+          const msg = await res.text();
+          throw new Error(msg || "Login failed");
+        }
+
+        const loginData = await res.json();
+
+        // Fetch and show customer details
+        const custRes = await fetch(`${BASE_URL}/customers/${custid}`);
+        if (!custRes.ok) {
+          throw new Error("Customer not found");
+        }
+
+        const customer = await custRes.json();
+
+        document.getElementById("custName").innerText = customer.name;
+        document.getElementById("custEmail").innerText = customer.email;
+        document.getElementById("custAddress").innerText = customer.address;
+        document.getElementById("custDob").innerText = customer.dob;
+        document.getElementById("custPan").innerText = customer.pan;
+        document.getElementById("custStatus").innerText = customer.account_status;
+
+        document.getElementById("customerDetails").style.display = "block";
+        errorDiv.innerText = "";
+      } catch (err) {
+        errorDiv.innerText = err.message;
+        document.getElementById("customerDetails").style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

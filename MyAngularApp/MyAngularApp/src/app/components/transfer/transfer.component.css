@@ -1,0 +1,448 @@
+.transfer-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* Header Styles */
+.transfer-header {
+  background: linear-gradient(135deg, #1976d2, #42a5f5) !important;
+  color: white !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.back-button {
+  color: white !important;
+  margin-right: 8px;
+}
+
+.header-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Content Styles */
+.transfer-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.content-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin: 0;
+}
+
+/* Balance Card */
+.balance-card {
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+}
+
+.balance-content {
+  padding: 24px !important;
+}
+
+.balance-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.balance-icon {
+  font-size: 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  opacity: 0.9;
+}
+
+.balance-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.balance-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 4px;
+}
+
+.balance-amount {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Transfer Form Card */
+.transfer-form-card {
+  border-radius: 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  overflow: hidden;
+}
+
+.form-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  color: #1976d2 !important;
+  font-weight: 600 !important;
+}
+
+.form-content {
+  padding: 24px !important;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.loading-icon {
+  font-size: 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  color: #1976d2;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Form Sections */
+.form-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  border-radius: 2px;
+}
+
+/* No Payees State */
+.no-payees {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 16px;
+  text-align: center;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 2px dashed #ddd;
+}
+
+.no-payees-icon {
+  font-size: 48px !important;
+  width: 48px !important;
+  height: 48px !important;
+  color: #ccc;
+  margin-bottom: 16px;
+}
+
+/* Payees Selection */
+.payees-selection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.payee-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.payee-option:hover {
+  border-color: #1976d2;
+  box-shadow: 0 4px 20px rgba(25, 118, 210, 0.1);
+}
+
+.payee-option.selected {
+  border-color: #1976d2;
+  background: #e3f2fd;
+  box-shadow: 0 4px 20px rgba(25, 118, 210, 0.2);
+}
+
+.payee-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+}
+
+.payee-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.payee-name {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.payee-bank {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.payee-account {
+  font-size: 12px;
+  color: #999;
+  font-family: 'Courier New', monospace;
+}
+
+.selection-icon {
+  color: #1976d2 !important;
+  font-size: 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* Amount Field */
+.amount-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.amount-field input {
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  text-align: center;
+}
+
+.amount-limits {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.limit-text {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Quick Amount Buttons */
+.quick-amounts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 8px;
+}
+
+.quick-amount-btn {
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+  color: #1976d2 !important;
+  border-color: #1976d2 !important;
+}
+
+.quick-amount-btn:hover {
+  background: #e3f2fd !important;
+}
+
+/* Note Field */
+.note-field {
+  width: 100%;
+}
+
+/* Transfer Summary */
+.summary-card {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.summary-row:last-child {
+  margin-bottom: 0;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.summary-value {
+  font-weight: 600;
+  color: #333;
+}
+
+.summary-divider {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 16px 0;
+}
+
+.total-row {
+  font-size: 16px;
+}
+
+.total-amount {
+  color: #1976d2 !important;
+  font-size: 18px !important;
+}
+
+/* Form Actions */
+.form-actions {
+  padding: 24px !important;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+}
+
+.transfer-button {
+  width: 100%;
+  height: 56px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #1976d2, #42a5f5) !important;
+}
+
+.transfer-button:hover:not([disabled]) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(25, 118, 210, 0.3) !important;
+}
+
+.processing-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .transfer-content {
+    padding: 16px 8px;
+  }
+  
+  .page-title {
+    font-size: 24px;
+  }
+  
+  .balance-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .balance-icon {
+    font-size: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+  
+  .balance-amount {
+    font-size: 24px;
+  }
+  
+  .payees-selection {
+    grid-template-columns: 1fr;
+  }
+  
+  .quick-amounts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .form-content {
+    padding: 16px !important;
+  }
+  
+  .form-actions {
+    padding: 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-title {
+    font-size: 16px;
+  }
+  
+  .payee-option {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .payee-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .amount-field input {
+    font-size: 20px !important;
+  }
+  
+  .quick-amounts {
+    grid-template-columns: 1fr;
+  }
+  
+  .summary-card {
+    padding: 16px;
+  }
+}

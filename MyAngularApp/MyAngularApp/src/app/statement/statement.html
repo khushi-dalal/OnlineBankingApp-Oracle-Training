@@ -1,0 +1,55 @@
+<div class="statement-container">
+  <h2>📄 Account Statements</h2>
+
+  <div class="date-filters">
+    <mat-form-field appearance="outline">
+      <mat-label>From Date</mat-label>
+      <input matInput type="date" [(ngModel)]="fromDate" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>To Date</mat-label>
+      <input matInput type="date" [(ngModel)]="toDate" />
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" (click)="filterStatement()">View Statement</button>
+  </div>
+
+  <p *ngIf="dateError" style="color: red;">Please select both From Date and To Date.</p>
+
+  <div *ngIf="filteredStatements.length > 0" class="statements-section">
+    <table class="statement-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let txn of filteredStatements">
+          <td>{{ txn.date }}</td>
+          <td>{{ txn.description }}</td>
+          <td>{{ txn.type }}</td>
+          <td>{{ txn.amount | currency: 'INR' }}</td>
+          <td>{{ txn.balance | currency: 'INR' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!dateError && filteredStatements.length === 0" class="no-results">
+    <mat-icon>info</mat-icon> No statements found for the selected date range.
+  </div>
+</div>
+
+<div *ngIf="filteredStatements.length > 0" class="statement-actions">
+  <button mat-raised-button class="gradient-button" (click)="downloadPDF()">Download as PDF</button>
+  <button mat-raised-button class="gradient-button" (click)="sendStatementEmail()">Send via Email</button>
+  
+  <button mat-raised-button class="gradient-button" (click)="goBack()">Back to Dashboard</button>
+</div>
+
+

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Oracle Bank - Payee Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f8f9fa;
+    }
+
+    h2 {
+      color: #c0392b;
+    }
+
+    .form-section, .payee-section {
+      margin-bottom: 40px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background-color: #fff;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #e74c3c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: #c0392b;
+    }
+
+    .payee-card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 6px;
+      background-color: #fdfdfd;
+    }
+
+    .success {
+      color: green;
+      margin-top: 10px;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🔐 Add Payee</h2>
+  <div class="form-section">
+    <label for="custid">Customer ID</label>
+    <input type="number" id="custid" placeholder="Enter Customer ID"  required />
+
+    <label for="payeeName">Payee Name</label>
+    <input type="text" id="payeeName" placeholder="Enter Payee Name" required />
+
+    <label for="bank">Bank Name</label>
+    <input type="text" id="bank" placeholder="Enter Bank Name" required />
+
+    <label for="ifsc">IFSC Code</label>
+    <input type="text" id="ifsc" placeholder="Enter IFSC Code" required />
+
+    <label for="accno">Account Number</label>
+    <input type="text" id="accno" placeholder="Enter Account Number" required />
+
+    <button onclick="addPayee()">Add Payee</button>
+    <div id="addPayeeMessage"></div>
+  </div>
+
+  <h2>📥 Fetch Payees</h2>
+  <div class="form-section">
+    <label for="fetchCustId">Customer ID</label>
+    <input type="number" id="fetchCustId" placeholder="Enter Customer ID to Fetch Payees" />
+    <button onclick="fetchPayees()">Fetch Payees</button>
+  </div>
+
+  <div class="payee-section">
+    <h2>📋 Payee List</h2>
+    <div id="payee-container"></div>
+  </div>
+
+  <script>
+    async function addPayee() {
+      const custid = document.getElementById("custid").value;
+      const name = document.getElementById("payeeName").value;
+      const bank = document.getElementById("bank").value;
+      const ifsc = document.getElementById("ifsc").value;
+      const accno = document.getElementById("accno").value;
+      const messageDiv = document.getElementById("addPayeeMessage");
+
+      if (!custid || !name || !bank || !ifsc || !accno) {
+        messageDiv.innerHTML = '<div class="error">Please fill all fields.</div>';
+        return;
+      }
+
+      // Use flat structure that matches your backend
+      const payload = {
+        name: name,
+        bank: bank,
+        ifsc: ifsc,
+        accno: accno,
+        custid: parseInt(custid)  // Direct custid property matching PayeeInfo entity
+      };
+
+      try {
+        // Use port 8069 to match your backend CORS setting
+        const response = await fetch("http://localhost:8069/payees", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          messageDiv.innerHTML = '<div class="success">✅ Payee added successfully!</div>';
+          // Clear inputs
+          document.getElementById("custid").value = "";
+          document.getElementById("payeeName").value = "";
+          document.getElementById("bank").value = "";
+          document.getElementById("ifsc").value = "";
+          document.getElementById("accno").value = "";
+        } else {
+          const err = await response.text();
+          messageDiv.innerHTML = `<div class="error">❌ Failed to add payee: ${err}</div>`;
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        messageDiv.innerHTML = '<div class="error">❌ Error adding payee. Check backend logs.</div>';
+      }
+    }
+
+    async function fetchPayees() {
+      const custid = document.getElementById("fetchCustId").value;
+
+      if (!custid) {
+        alert("Enter Customer ID to fetch payees.");
+        return;
+      }
+
+      try {
+        // Use port 8069 to match your backend
+        const response = await fetch(`http://localhost:8069/payees/customer/${custid}`);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const payees = await response.json();
+
+        const container = document.getElementById("payee-container");
+        container.innerHTML = "";
+
+        if (payees.length === 0) {
+          container.innerHTML = "<p>No payees found.</p>";
+          return;
+        }
+
+        payees.forEach(p => {
+          const card = document.createElement("div");
+          card.className = "payee-card";
+          card.innerHTML = `
+            <strong>Name:</strong> ${p.name}<br />
+            <strong>Bank:</strong> ${p.bank}<br />
+            <strong>IFSC:</strong> ${p.ifsc}<br />
+            <strong>Account No:</strong> ${p.accno}<br />
+            <strong>Customer ID:</strong> ${p.custid}
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.error(err);
+        document.getElementById("payee-container").innerHTML = '<div class="error">❌ Failed to fetch payees.</div>';
+      }
+    }
+  </script>
+
+</body>
+</html>

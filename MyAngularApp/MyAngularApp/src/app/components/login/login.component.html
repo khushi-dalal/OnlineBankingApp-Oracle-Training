@@ -1,0 +1,120 @@
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header class="login-header">
+      <div class="bank-logo">
+        <mat-icon class="logo-icon">account_balance</mat-icon>
+      </div>
+      <mat-card-title class="login-title">OracleBank</mat-card-title>
+      <mat-card-subtitle class="login-subtitle">Your trusted banking partner</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="login-content">
+
+      <!-- Toggle between Login and Signup -->
+   
+
+
+      <!-- LOGIN FORM -->
+      <form *ngIf="mode === 'login'" (ngSubmit)="onLogin()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username or Customer ID</mat-label>
+          <input matInput [(ngModel)]="username" name="username" required placeholder="Enter username or custid">
+        </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+  <mat-label>Password</mat-label>
+  <input 
+    matInput 
+    [type]="hidePassword() ? 'password' : 'text'" 
+    [(ngModel)]="password" 
+    name="password"
+    required
+    autocomplete="current-password">
+  <button 
+    mat-icon-button 
+    matSuffix 
+    type="button"
+    (click)="togglePasswordVisibility()"
+    [attr.aria-label]="'Toggle password visibility'"
+    [attr.aria-pressed]="!hidePassword()">
+    <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+  </button>
+</mat-form-field>
+
+<button mat-raised-button  type="submit" class="btn-login signin" [disabled]="isLoading()">
+  <span *ngIf="!isLoading">Sign In</span>
+  <span *ngIf="isLoading" class="loading-text">
+   
+    Sign In
+  </span>
+</button>
+
+      </form>
+
+    <div class="toggle-auth-mode" *ngIf="mode === 'login'">
+  <button mat-raised-button color="accent" (click)="toggleAuthMode()" class="full-width">
+    {{ mode === 'login' ? 'Sign Up' : 'Sign In' }}
+  </button>
+</div>
+
+      
+
+      <!-- SIGNUP FORM -->
+      <form *ngIf="mode === 'signup'" (ngSubmit)="onSignup()" class="signup-form">
+        <mat-form-field class="full-width">
+          <mat-label>Name</mat-label>
+          <input matInput [(ngModel)]="signupName" name="signupName" required>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput [(ngModel)]="signupEmail" name="signupEmail" required>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>DOB</mat-label>
+          <input matInput [(ngModel)]="signupDOB" name="signupDOB" required>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Aadhar</mat-label>
+          <input matInput [(ngModel)]="signupAadhar" name="signupAadhar" required>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>PAN</mat-label>
+          <input matInput [(ngModel)]="signupPan" name="signupPan" required>
+        </mat-form-field>
+
+        <mat-form-field class="full-width">
+          <mat-label>Address</mat-label>
+          <input matInput [(ngModel)]="signupAddress" name="signupAddress" required>
+        </mat-form-field>
+
+       
+
+       <button   type="submit" class="btn-login signup" [disabled]="isLoading()">
+  <span *ngIf="!isLoading()">Sign In</span>
+  <span *ngIf="isLoading()" class="loading-text">
+   
+    Sign Up
+  </span>
+</button>
+
+
+        <div *ngIf="signupSuccess" class="success-message">{{ signupSuccess }}</div>
+        <div *ngIf="signupError" class="error-message">{{ signupError }}</div>
+      </form>
+
+      <!-- Close (X) button shown only in signup mode -->
+<button mat-icon-button class="close-button" (click)="closeSignup()">
+    <mat-icon>X</mat-icon>
+  </button>
+  
+
+
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,149 @@
+<div class="dashboard-container">
+  <!-- Header Toolbar -->
+  <mat-toolbar class="dashboard-header">
+    <div class="header-content">
+      <div class="bank-brand">
+        <mat-icon class="brand-icon">🏦</mat-icon>
+        <span class="brand-name">OracleBank</span>
+      </div>
+      
+      <div class="user-section">
+        <span class="user-greeting">{{ getGreeting() }}, {{ currentUser()?.name }}</span>
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-menu-button">
+          <mat-icon>👤</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <button mat-menu-item (click)="viewProfile()">
+            <mat-icon>person</mat-icon>
+            <span>Profile</span>
+          </button>
+          <button mat-menu-item>
+            <mat-icon>settings</mat-icon>
+            <span>Settings</span>
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="onLogout()">
+            <mat-icon>logout</mat-icon>
+            <span>Logout</span>
+          </button>
+        </mat-menu>
+      </div>
+    </div>
+  </mat-toolbar>
+
+
+  <div *ngIf="showProfileDetails" class="profile-card">
+  <h3>Customer Profile</h3>
+  <p><strong>Name:</strong> {{ customer?.name }}</p>
+  <p><strong>Email:</strong> {{ customer?.email }}</p>
+  <p><strong>DOB:</strong> {{ customer?.dob }}</p>
+  <p><strong>Aadhar:</strong> {{ customer?.aadharNumber }}</p>
+  <p><strong>Address:</strong> {{ customer?.address }}</p>
+  <p><strong>PAN:</strong> {{ customer?.pan }}</p>
+</div>
+
+
+  
+
+  <!-- Main Content -->
+  <div class="dashboard-content">
+    <!-- Account Overview Section -->
+    <div class="overview-section">
+      <mat-card class="balance-card">
+        <mat-card-header>
+          <mat-card-title class="balance-title">
+            <mat-icon>account_balance_wallet</mat-icon>
+            Account Balance
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="balance-amount">{{ formatCurrency(accountBalance()) }}</div>
+          <div class="balance-subtitle">Available Balance</div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="payees-card">
+        <mat-card-header>
+          <mat-card-title class="payees-title">
+            <mat-icon>people</mat-icon>
+            My Payees
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="payees-count">{{ payees().length }}</div>
+          <div class="payees-subtitle">Registered Payees</div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="quick-actions-section">
+      <h2 class="section-title">Quick Actions</h2>
+      <div class="actions-grid">
+        <mat-card 
+          *ngFor="let action of quickActions" 
+          class="action-card"
+          (click)="onQuickAction(action.action)">
+          <mat-card-content class="action-content">
+            <mat-icon class="action-icon">{{ action.icon }}</mat-icon>
+            <div class="action-text">
+              <h3 class="action-title">{{ action.title }}</h3>
+              <p class="action-description">{{ action.description }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+
+  
+
+
+    <!-- Recent Transactions Section -->
+    <div class="transactions-section">
+      <h2 class="section-title">Recent Transactions</h2>
+      <mat-card class="transactions-card">
+        <mat-card-content class="transactions-content">
+          <div *ngFor="let transaction of recentTransactions()" class="transaction-item">
+            <div class="transaction-icon">
+              <mat-icon [class]="transaction.type === 'credit' ? 'credit-icon' : 'debit-icon'">
+                {{ transaction.type === 'credit' ? 'arrow_downward' : 'arrow_upward' }}
+              </mat-icon>
+            </div>
+            <div class="transaction-details">
+              <div class="transaction-description">{{ transaction.description }}</div>
+              <div class="transaction-date">{{ transaction.date | date:'MMM dd, yyyy' }}</div>
+            </div>
+            <div class="transaction-amount" [class]="transaction.type === 'credit' ? 'credit-amount' : 'debit-amount'">
+              {{ formatCurrency(getAbsoluteAmount(transaction.amount)) }}
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Payees Section -->
+    <div class="payees-section" *ngIf="payees().length > 0">
+      <h2 class="section-title">Your Payees</h2>
+      <div class="payees-grid">
+        <mat-card *ngFor="let payee of payees()" class="payee-card">
+          <mat-card-content class="payee-content">
+            <div class="payee-avatar">
+              <mat-icon>person</mat-icon>
+            </div>
+            <div class="payee-info">
+              <h3 class="payee-name">{{ payee.name }}</h3>
+              <p class="payee-bank">{{ payee.bank }}</p>
+              <p class="payee-account">{{ payee.accno }}</p>
+            </div>
+            <button mat-icon-button class="payee-action">
+              <mat-icon>send</mat-icon>
+            </button>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
+
+

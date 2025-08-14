@@ -1,0 +1,190 @@
+<div class="transfer-container">
+  <!-- Header -->
+  <mat-toolbar class="transfer-header">
+    <button mat-icon-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <span class="header-title">Transfer Money</span>
+  </mat-toolbar>
+
+  <!-- Content -->
+  <div class="transfer-content">
+    <div class="content-header">
+      <h2 class="page-title">Send Money</h2>
+      <p class="page-subtitle">Transfer funds to your registered payees</p>
+    </div>
+
+    <!-- Account Balance Card -->
+    <mat-card class="balance-card">
+      <mat-card-content class="balance-content">
+        <div class="balance-info">
+          <mat-icon class="balance-icon">account_balance_wallet</mat-icon>
+          <div class="balance-details">
+            <span class="balance-label">Available Balance</span>
+            <span class="balance-amount">{{ formatCurrency(accountBalance()) }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Transfer Form -->
+    <mat-card class="transfer-form-card">
+      <mat-card-header>
+        <mat-card-title class="form-title">
+          <mat-icon>send</mat-icon>
+          Transfer Details
+        </mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content class="form-content">
+        <!-- Loading State -->
+        <div *ngIf="isLoading()" class="loading-container">
+          <mat-icon class="loading-icon">refresh</mat-icon>
+          <p>Loading payees...</p>
+        </div>
+
+        <!-- Form -->
+        <form *ngIf="!isLoading()" class="transfer-form">
+          <!-- Payee Selection -->
+          <div class="form-section">
+            <h3 class="section-title">Select Payee</h3>
+            
+            <!-- No Payees State -->
+            <div *ngIf="payees().length === 0" class="no-payees">
+              <mat-icon class="no-payees-icon">people_outline</mat-icon>
+              <p>No payees found. Please add a payee first.</p>
+              <button mat-raised-button color="primary" (click)="router.navigate(['/payees'])">
+                Add Payee
+              </button>
+            </div>
+
+            <!-- Payees Grid -->
+            <div *ngIf="payees().length > 0" class="payees-selection">
+              <div 
+                *ngFor="let payee of payees()" 
+                class="payee-option"
+                [class.selected]="selectedPayee()?.payeeid === payee.payeeid"
+                (click)="onPayeeSelect(payee)">
+                <div class="payee-avatar">
+                  <mat-icon>person</mat-icon>
+                </div>
+                <div class="payee-info">
+                  <span class="payee-name">{{ payee.name }}</span>
+                  <span class="payee-bank">{{ payee.bank }}</span>
+                  <span class="payee-account">{{ payee.accno.slice(-4) }}</span>
+                </div>
+                <mat-icon class="selection-icon" *ngIf="selectedPayee()?.payeeid === payee.payeeid">
+                  check_circle
+                </mat-icon>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amount Section -->
+          <div class="form-section" *ngIf="selectedPayee()">
+            <h3 class="section-title">Transfer Amount</h3>
+            
+            <mat-form-field appearance="outline" class="amount-field">
+              <mat-label>Amount (₹)</mat-label>
+              <input 
+                matInput 
+                type="number" 
+                [(ngModel)]="transferAmount" 
+                name="amount"
+                [min]="minTransferAmount"
+                [max]="maxTransferAmount"
+                placeholder="0.00">
+              <span matSuffix>INR</span>
+            </mat-form-field>
+
+            <div class="amount-limits">
+              <span class="limit-text">Min: ₹{{ minTransferAmount }}</span>
+              <span class="limit-text">Max: ₹{{ maxTransferAmount.toLocaleString() }}</span>
+            </div>
+
+            <!-- Quick Amount Buttons -->
+            <div class="quick-amounts">
+              <button 
+                *ngFor="let amount of [1000, 5000, 10000, 25000]" 
+                mat-stroked-button 
+                type="button"
+                class="quick-amount-btn"
+                (click)="transferAmount.set(amount)">
+                ₹{{ amount.toLocaleString() }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Note Section -->
+          <div class="form-section" *ngIf="selectedPayee() && transferAmount() > 0">
+            <h3 class="section-title">Transfer Note (Optional)</h3>
+            
+            <mat-form-field appearance="outline" class="note-field">
+              <mat-label>Add a note</mat-label>
+              <textarea 
+                matInput 
+                [(ngModel)]="transferNote" 
+                name="note"
+                rows="3"
+                maxlength="100"
+                placeholder="Enter transfer purpose or note"></textarea>
+              <mat-hint>{{ transferNote().length }}/100</mat-hint>
+            </mat-form-field>
+          </div>
+
+          <!-- Transfer Summary -->
+          <div class="form-section" *ngIf="selectedPayee() && transferAmount() > 0">
+            <h3 class="section-title">Transfer Summary</h3>
+            
+            <div class="summary-card">
+              <div class="summary-row">
+                <span class="summary-label">To:</span>
+                <span class="summary-value">{{ selectedPayee()?.name }}</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Bank:</span>
+                <span class="summary-value">{{ selectedPayee()?.bank }}</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Account:</span>
+                <span class="summary-value">****{{ selectedPayee()?.accno?.slice(-4) }}</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Amount:</span>
+                <span class="summary-value">{{ formatCurrency(transferAmount()) }}</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-label">Transfer Fee:</span>
+                <span class="summary-value">{{ formatCurrency(getTransferFee()) }}</span>
+              </div>
+              <hr class="summary-divider">
+              <div class="summary-row total-row">
+                <span class="summary-label">Total:</span>
+                <span class="summary-value total-amount">{{ formatCurrency(getTotalAmount()) }}</span>
+              </div>
+            </div>
+          </div>
+        </form>
+      </mat-card-content>
+
+      <!-- Transfer Button -->
+      <mat-card-actions class="form-actions" *ngIf="selectedPayee() && transferAmount() > 0">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          class="transfer-button"
+          [disabled]="isProcessing()"
+          (click)="onTransfer()">
+          <span *ngIf="!isProcessing()">
+            <mat-icon>send</mat-icon>
+            Transfer {{ formatCurrency(getTotalAmount()) }}
+          </span>
+          <span *ngIf="isProcessing()" class="processing-text">
+            <mat-icon class="spinning">refresh</mat-icon>
+            Processing Transfer...
+          </span>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
